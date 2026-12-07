@@ -18,20 +18,20 @@
 :root {
   --canvas: #fafaf9;
   --surface: #ffffff;
-  --subtle: #f3f2ee;
-  --border-hairline: #e6e4dd;
+  --subtle: #f2f1ec;
+  --border-hairline: #e4e2da;
   --ink: #0b0f17;
   --ink-muted: #525866;
   color-scheme: light;
 }
 
 .dark {
-  --canvas: #090a0e;
-  --surface: #111319;
-  --subtle: #181b24;
-  --border-hairline: #242834;
-  --ink: #f8fafc;
-  --ink-muted: #94a3b8;
+  --canvas: #05060a;
+  --surface: #0c0e15;
+  --subtle: #141722;
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --ink: #f5f7fa;
+  --ink-muted: #939bb0;
   color-scheme: dark;
 }
 
@@ -50,18 +50,76 @@ body {
   overflow-x: hidden;
 }
 
-/* Architectural hairline grid backdrop for editorial hero & trust bands */
+/* Specular luxury glass panel (Apple Pro / Linear card surface) */
+.glass-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 12px 32px -18px rgba(11, 15, 23, 0.08);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.035) 0%,
+    rgba(12, 14, 21, 0.94) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 54px -24px rgba(0, 0, 0, 0.78);
+}
+
+/* Subtle champagne-ivory metallic text gradient for serif italics */
+.text-champagne-gradient {
+  background: linear-gradient(135deg, #0b0f17 0%, #6b4f1d 52%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-champagne-gradient {
+  background: linear-gradient(135deg, #fffdf9 0%, #f1dec0 48%, #d2aa63 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Volumetric studio rim lighting behind Hero & Spotlight stages */
+.bg-cinema-glow {
+  background-image:
+    radial-gradient(ellipse 68% 55% at 50% -10%, rgba(16, 185, 129, 0.09), transparent 70%),
+    radial-gradient(ellipse 46% 40% at 82% 18%, rgba(212, 175, 55, 0.08), transparent 72%);
+}
+
+.dark .bg-cinema-glow {
+  background-image:
+    radial-gradient(ellipse 70% 58% at 52% -8%, rgba(16, 185, 129, 0.14), transparent 68%),
+    radial-gradient(ellipse 48% 44% at 82% 20%, rgba(212, 175, 55, 0.11), transparent 72%);
+}
+
+/* Fine studio dot matrix */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(11, 15, 23, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Legacy editorial hairline grid kept for trust & subpages */
 .bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(11, 15, 23, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 15, 23, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 15, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 15, 23, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .dark .bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(248, 250, 252, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(248, 250, 252, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -80,12 +138,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(82, 88, 102, 0.28);
+  background: rgba(147, 155, 176, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(82, 88, 102, 0.48);
+  background: rgba(147, 155, 176, 0.45);
 }
 
 @keyframes fadeIn {

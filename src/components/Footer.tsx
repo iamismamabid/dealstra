@@ -25,10 +25,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border-hairline bg-surface">
+    <footer className="border-t border-border-hairline bg-surface/60">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Institutional Trust Metrics Strip */}
-        <div className="mb-12 grid grid-cols-2 gap-4 rounded-2xl border border-border-hairline bg-canvas p-5 sm:grid-cols-4 sm:p-6">
+        <div className="glass-panel mb-12 grid grid-cols-2 gap-4 rounded-2xl p-5 sm:grid-cols-4 sm:p-6">
           {[
             { label: "Escrow Protected Volume", value: "$4.8M+" },
             { label: "Applicant Acceptance Rate", value: "4.1%" },

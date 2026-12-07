@@ -76,76 +76,77 @@ export default function VaultPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-            <Vault className="h-3.5 w-3.5" />
-            Buyer License Vault
+    <div className="bg-cinema-glow">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <Vault className="h-3.5 w-3.5" />
+              Buyer License Vault
+            </div>
+            <h1 className="mt-1.5 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+              Your Permanent Software Portfolio
+            </h1>
+            <p className="mt-1.5 text-sm text-ink-muted">
+              Every key is escrow-insured. Reveal keys, track redemption, or trigger an instant
+              1-click Escrow refund anytime inside your protection window.
+            </p>
           </div>
-          <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Your Permanent Software Portfolio
-          </h1>
-          <p className="mt-1.5 text-sm text-ink-muted">
-            Every key is escrow-insured. Reveal keys, track redemption, or trigger an instant
-            1-click Escrow refund anytime inside your protection window.
-          </p>
+
+          <Link
+            href="/#catalog"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2.5 text-xs font-semibold text-canvas transition-opacity hover:opacity-90"
+          >
+            <span>Add More Tools</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
-        <Link
-          href="/#catalog"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
-        >
-          <span>Add More Tools</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-
-      {/* Portfolio KPI Cards */}
-      <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-border-hairline bg-surface p-5">
-          <div className="text-xs text-ink-muted">Active Lifetime Licenses</div>
-          <div className="mt-1.5 font-mono text-2xl font-semibold text-ink tabular-nums">
-            {activeLicenses.length}
+        {/* Portfolio KPI Cards */}
+        <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="glass-panel rounded-2xl p-5">
+            <div className="text-xs text-ink-muted">Active Lifetime Licenses</div>
+            <div className="mt-1.5 font-mono text-2xl font-semibold text-ink tabular-nums">
+              {activeLicenses.length}
+            </div>
+            <div className="mt-1 text-[11px] text-emerald-600 dark:text-emerald-400">
+              100% KYC &amp; Runway Audited
+            </div>
           </div>
-          <div className="mt-1 text-[11px] text-emerald-600 dark:text-emerald-400">
-            100% KYC &amp; Runway Audited
+
+          <div className="glass-panel rounded-2xl p-5">
+            <div className="text-xs text-ink-muted">Retail Annual Value Replaced</div>
+            <div className="mt-1.5 font-mono text-2xl font-semibold text-ink tabular-nums">
+              {formatCurrency(totalRetailAnnual)}/yr
+            </div>
+            <div className="mt-1 text-[11px] text-ink-muted">
+              Acquired for {formatCurrency(totalPaid)} one-time
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+            <div className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+              Est. 3-Year Cash Saved
+            </div>
+            <div className="mt-1.5 font-mono text-2xl font-semibold text-emerald-600 tabular-nums dark:text-emerald-300">
+              {formatCurrency(threeYearSavings)}
+            </div>
+            <div className="mt-1 text-[11px] text-emerald-700/80 dark:text-emerald-300/80">
+              Zero recurring renewals
+            </div>
+          </div>
+
+          <div className="glass-panel rounded-2xl p-5">
+            <div className="text-xs text-ink-muted">Active Escrow Windows</div>
+            <div className="mt-1.5 font-mono text-2xl font-semibold text-ink tabular-nums">
+              {activeEscrowCount}
+            </div>
+            <div className="mt-1 text-[11px] text-ink-muted">
+              {isSelectMember ? "90-Day Select Protection" : "60-Day Standard Escrow"}
+            </div>
           </div>
         </div>
-
-        <div className="rounded-2xl border border-border-hairline bg-surface p-5">
-          <div className="text-xs text-ink-muted">Retail Annual Value Replaced</div>
-          <div className="mt-1.5 font-mono text-2xl font-semibold text-ink tabular-nums">
-            {formatCurrency(totalRetailAnnual)}/yr
-          </div>
-          <div className="mt-1 text-[11px] text-ink-muted">
-            Acquired for {formatCurrency(totalPaid)} one-time
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-emerald-600/20 bg-emerald-50/60 p-5 dark:border-emerald-500/25 dark:bg-emerald-950/25">
-          <div className="text-xs font-medium text-emerald-800 dark:text-emerald-300">
-            Est. 3-Year Cash Saved
-          </div>
-          <div className="mt-1.5 font-mono text-2xl font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
-            {formatCurrency(threeYearSavings)}
-          </div>
-          <div className="mt-1 text-[11px] text-emerald-700/80 dark:text-emerald-300/80">
-            Zero recurring renewals
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-border-hairline bg-surface p-5">
-          <div className="text-xs text-ink-muted">Active Escrow Windows</div>
-          <div className="mt-1.5 font-mono text-2xl font-semibold text-ink tabular-nums">
-            {activeEscrowCount}
-          </div>
-          <div className="mt-1 text-[11px] text-ink-muted">
-            {isSelectMember ? "90-Day Select Protection" : "60-Day Standard Escrow"}
-          </div>
-        </div>
-      </div>
 
       {/* Tabs */}
       <div className="mt-8 flex items-center gap-2 border-b border-border-hairline pb-3">
@@ -207,7 +208,7 @@ export default function VaultPage() {
             return (
               <div
                 key={lic.id}
-                className="rounded-2xl border border-border-hairline bg-surface p-5 sm:p-6"
+                className="glass-panel rounded-2xl p-5 sm:p-6"
               >
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                   <div>
@@ -487,6 +488,7 @@ export default function VaultPage() {
           </form>
         </div>
       )}
+      </div>
     </div>
   );
 }

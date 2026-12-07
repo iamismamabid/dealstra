@@ -95,6 +95,8 @@ export interface Deal {
   description: string;
   category: DealCategory;
   mockupType: MockupType;
+  coverImage: string;
+  heroMetric: string;
   accentHex: string;
   spotlight?: boolean;
   editorsChoice?: boolean;

@@ -18,26 +18,33 @@ import { CompareBar } from "@/components/CompareBar";
 import { ToastContainer } from "@/components/ToastContainer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dealstra.io"),
   title: {
     default: "Dealstra — Curated Lifetime Software, Audited & Escrow-Protected",
     template: "%s | Dealstra",
   },
   description:
     "The institutional lifetime SaaS exchange. Every product passes a 5-pillar technical & financial audit and is protected by segregated 60-day Escrow refunds.",
+  openGraph: {
+    title: "Dealstra — Audited Lifetime Software Exchange",
+    description:
+      "Flagship B2B software owned forever. Independently audited for runway, code uptime, and founder KYC.",
+    type: "website",
+  },
 };
 
 const themeInitScript = `
 (function() {
   try {
     var t = localStorage.getItem('dealstra_theme');
-    if (t === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else if (t === 'light') {
+    if (t === 'light') {
       document.documentElement.classList.remove('dark');
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    } else {
       document.documentElement.classList.add('dark');
     }
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
 })();
 `;
 

@@ -22,8 +22,12 @@ export default function MembershipPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      {/* Luxury Dark Select Hero Card */}
-      <section className="relative overflow-hidden rounded-3xl border border-amber-500/30 bg-[#0B0F17] p-8 text-[#F8FAFC] shadow-2xl sm:p-12">
+      {/* Luxury Obsidian Black Card Hero */}
+      <section className="relative overflow-hidden rounded-3xl border border-amber-400/30 bg-[#07090F] p-8 text-[#F5F7FA] shadow-[0_30px_80px_-24px_rgba(0,0,0,0.85)] sm:p-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/60 to-transparent"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 -right-28 h-80 w-80 rounded-full bg-amber-500/15 blur-3xl"
@@ -107,7 +111,7 @@ export default function MembershipPage() {
       </section>
 
       {/* Break-Even Calculator */}
-      <section className="mt-10 rounded-3xl border border-border-hairline bg-surface p-6 sm:p-8">
+      <section className="glass-panel mt-10 rounded-3xl p-6 sm:p-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -129,6 +133,8 @@ export default function MembershipPage() {
                 </span>
               </div>
               <input
+                id="membership-spend"
+                name="membershipSpend"
                 type="range"
                 min={500}
                 max={5000}
@@ -198,7 +204,7 @@ export default function MembershipPage() {
         ].map((box) => (
           <div
             key={box.title}
-            className="rounded-2xl border border-border-hairline bg-surface p-5"
+            className="glass-panel rounded-2xl p-5"
           >
             <div className="flex items-center gap-2 text-sm font-semibold text-ink">
               {box.icon}

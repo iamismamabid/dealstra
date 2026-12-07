@@ -36,18 +36,18 @@ export default function TrustPage() {
 
   return (
     <div>
-      {/* Editorial Hero */}
-      <section className="border-b border-border-hairline bg-editorial-grid py-16 sm:py-20">
+      {/* Cinema Dark Editorial Hero */}
+      <section className="border-b border-border-hairline bg-cinema-glow py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-surface px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:text-emerald-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-surface/80 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5" />
               DEALSTRA TRUST &amp; GOVERNANCE CHARTER
             </div>
 
             <h1 className="mt-5 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
               Why 95.9% of submitted software{" "}
-              <span className="italic text-ink-muted">never makes it to Dealstra.</span>
+              <span className="italic text-champagne-gradient">never makes it to Dealstra.</span>
             </h1>
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
@@ -70,8 +70,8 @@ export default function TrustPage() {
                 className={cn(
                   "rounded-2xl border p-5",
                   item.highlight
-                    ? "border-emerald-600/30 bg-emerald-50/70 dark:border-emerald-500/30 dark:bg-emerald-950/30"
-                    : "border-border-hairline bg-surface"
+                    ? "border-emerald-500/30 bg-emerald-500/10"
+                    : "glass-panel"
                 )}
               >
                 <div className="flex items-baseline justify-between">
@@ -93,7 +93,7 @@ export default function TrustPage() {
       {/* Escrow & Abandonware Pillars */}
       <section id="escrow" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border border-border-hairline bg-surface p-7 sm:p-8">
+          <div className="glass-panel rounded-3xl p-7 sm:p-8">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
               <Lock className="h-5 w-5" />
             </div>
@@ -123,7 +123,7 @@ export default function TrustPage() {
             </div>
           </div>
 
-          <div id="abandonware" className="rounded-3xl border border-border-hairline bg-surface p-7 sm:p-8">
+          <div id="abandonware" className="glass-panel rounded-3xl p-7 sm:p-8">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/12 text-amber-700 dark:text-amber-300">
               <Umbrella className="h-5 w-5" />
             </div>

@@ -92,7 +92,7 @@ const STORAGE_KEYS = {
 };
 
 const SERVER_SNAPSHOT: PersistedSnapshot = {
-  theme: "light",
+  theme: "dark",
   cart: [],
   vaultLicenses: DEFAULT_VAULT_LICENSES,
   isSelectMember: false,
@@ -119,7 +119,7 @@ function initClientSnapshot(): PersistedSnapshot {
   if (clientSnapshot) return clientSnapshot;
   const storedTheme = window.localStorage.getItem(STORAGE_KEYS.theme) as ThemeMode | null;
   const isDarkDom = document.documentElement.classList.contains("dark");
-  const resolvedTheme: ThemeMode = storedTheme ?? (isDarkDom ? "dark" : "light");
+  const resolvedTheme: ThemeMode = storedTheme ?? (isDarkDom ? "dark" : "dark");
 
   clientSnapshot = {
     theme: resolvedTheme,

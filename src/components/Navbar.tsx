@@ -23,7 +23,6 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const {
     theme,
-    mounted,
     toggleTheme,
     cartCount,
     setCartOpen,
@@ -42,7 +41,12 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-hairline bg-canvas/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border-hairline bg-canvas/75 backdrop-blur-2xl">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-ink/10 to-transparent dark:via-white/15"
+      />
+
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-7">
           <Link href="/" className="group flex items-center" onClick={() => setMobileOpen(false)}>
@@ -60,7 +64,7 @@ export function Navbar() {
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-subtle text-ink"
+                      ? "bg-subtle text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                       : "text-ink-muted hover:bg-subtle/60 hover:text-ink"
                   )}
                 >
@@ -69,14 +73,14 @@ export function Navbar() {
                       className={cn(
                         "h-3.5 w-3.5",
                         isSelectMember
-                          ? "text-amber-600 dark:text-amber-400"
-                          : "text-amber-700/75 dark:text-amber-400/75"
+                          ? "text-amber-500 dark:text-amber-300"
+                          : "text-amber-600/80 dark:text-amber-300/80"
                       )}
                     />
                   )}
                   <span>{link.label}</span>
                   {link.isGold && isSelectMember && (
-                    <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                    <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
                       ON
                     </span>
                   )}
@@ -91,7 +95,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setCommandOpen(true)}
-            className="hidden items-center gap-2.5 rounded-lg border border-border-hairline bg-surface px-3 py-1.5 text-xs text-ink-muted transition-colors hover:border-ink/25 hover:text-ink sm:inline-flex"
+            className="hidden items-center gap-2.5 rounded-lg border border-border-hairline bg-surface/80 px-3 py-1.5 text-xs text-ink-muted transition-colors hover:border-ink/25 hover:text-ink sm:inline-flex"
             aria-label="Open quick search"
           >
             <Search className="h-3.5 w-3.5" />
@@ -115,13 +119,13 @@ export function Navbar() {
             className={cn(
               "hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors sm:inline-flex",
               pathname.startsWith("/vault")
-                ? "border-ink/30 bg-subtle text-ink"
-                : "border-border-hairline bg-surface text-ink hover:border-ink/25"
+                ? "border-emerald-500/40 bg-subtle text-ink"
+                : "border-border-hairline bg-surface/80 text-ink hover:border-ink/25"
             )}
           >
             <Vault className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>My Vault</span>
-            <span className="rounded-full bg-emerald-500/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
+            <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
               {activeLicensesCount}
             </span>
           </Link>
@@ -130,24 +134,16 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle color theme"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-hairline bg-surface text-ink-muted transition-colors hover:border-ink/25 hover:text-ink"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-hairline bg-surface/80 text-ink-muted transition-colors hover:border-ink/25 hover:text-ink"
           >
-            {mounted ? (
-              theme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )
-            ) : (
-              <Moon className="h-4 w-4" />
-            )}
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <button
             type="button"
             onClick={() => setCartOpen(true)}
             aria-label="Open shopping bag"
-            className="relative inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
+            className="relative inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-xs font-semibold text-canvas shadow-xs transition-opacity hover:opacity-90"
           >
             <ShoppingBag className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Bag</span>
@@ -169,7 +165,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-border-hairline bg-canvas px-4 py-4 md:hidden">
+        <div className="border-t border-border-hairline bg-canvas/95 px-4 py-4 backdrop-blur-xl md:hidden">
           <div className="flex flex-col gap-1.5">
             {navLinks.map((link) => (
               <Link
@@ -183,7 +179,7 @@ export function Navbar() {
               >
                 <span>{link.label}</span>
                 {link.isGold && isSelectMember && (
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
                     Active
                   </span>
                 )}

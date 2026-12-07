@@ -81,18 +81,20 @@ export default function PartnersPage() {
 
   return (
     <div>
-      {/* Editorial Hero */}
-      <section className="border-b border-border-hairline bg-editorial-grid py-16 sm:py-20">
+      {/* Cinema Dark Editorial Hero */}
+      <section className="border-b border-border-hairline bg-cinema-glow py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-surface px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:text-emerald-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-surface/80 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
               <Building2 className="h-3.5 w-3.5" />
               DEALSTRA PARTNER PORTAL · 75/25 CREATOR SPLIT
             </div>
 
             <h1 className="mt-5 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
               Acquire 1,000 high-LTV enterprise teams{" "}
-              <span className="italic text-ink-muted">without cheapening your brand.</span>
+              <span className="italic text-champagne-gradient">
+                without cheapening your brand.
+              </span>
             </h1>
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
@@ -139,7 +141,7 @@ export default function PartnersPage() {
             ].map((card) => (
               <div
                 key={card.title}
-                className="rounded-2xl border border-border-hairline bg-surface p-5"
+                className="glass-panel rounded-2xl p-5"
               >
                 <div className="text-sm font-semibold text-ink">{card.title}</div>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{card.desc}</p>
@@ -151,7 +153,7 @@ export default function PartnersPage() {
 
       {/* Interactive Founder Payout Estimator */}
       <section id="estimator" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-border-hairline bg-surface p-6 sm:p-8 lg:p-10">
+        <div className="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -278,7 +280,7 @@ export default function PartnersPage() {
 
       {/* 3-Step SaaS Vetting Application Wizard */}
       <section id="apply" className="mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-border-hairline bg-surface p-6 sm:p-10">
+        <div className="glass-panel rounded-3xl p-6 sm:p-10">
           {submittedApp ? (
             <div className="text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">

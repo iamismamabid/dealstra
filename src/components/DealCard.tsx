@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, Heart, Plus, Sparkles } from "lucide-react";
 import { DealMockup } from "@/components/DealMockup";
+import { SpotlightCard } from "@/components/MotionPrimitives";
 import { TrustScoreBadge } from "@/components/TrustScoreBadge";
 import { useStore } from "@/context/StoreContext";
 import { applySelectDiscount, cn, formatCurrency } from "@/lib/utils";
@@ -22,23 +23,40 @@ export function DealCard({ deal }: DealCardProps) {
   const effectivePrice = applySelectDiscount(entryTier.price, isSelectMember);
 
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-border-hairline bg-surface p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_12px_36px_-16px_rgba(11,15,23,0.14)] dark:hover:shadow-[0_12px_36px_-16px_rgba(0,0,0,0.65)]">
-      {/* Top Meta Bar */}
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-1.5">
-          <span className="truncate rounded-md border border-border-hairline bg-subtle px-2 py-0.5 text-[11px] font-medium text-ink-muted">
-            {deal.category}
-          </span>
-          {deal.editorsChoice && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-amber-600/20 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-300">
+    <SpotlightCard className="flex flex-col p-3.5">
+      {/* Studio Artwork Cover with Overlaid Glass Badges */}
+      <div className="relative">
+        <Link href={`/deals/${deal.slug}`} className="block">
+          <DealMockup
+            type={deal.mockupType}
+            name={deal.name}
+            coverImage={deal.coverImage}
+            heroMetric={deal.heroMetric}
+            accentHex={deal.accentHex}
+            size="card"
+          />
+        </Link>
+
+        {/* Floating Top-Left Pill */}
+        <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
+          {deal.editorsChoice ? (
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-[#05060A]/80 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 backdrop-blur-md">
               <Sparkles className="h-2.5 w-2.5" />
               Editor&apos;s Pick
+            </span>
+          ) : (
+            <span className="rounded-full border border-white/15 bg-[#05060A]/75 px-2.5 py-0.5 text-[10px] font-medium text-slate-200 backdrop-blur-md">
+              {deal.category}
             </span>
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          <TrustScoreBadge score={deal.audit.overallScore} />
+        {/* Floating Top-Right Trust + Save */}
+        <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+          <TrustScoreBadge
+            score={deal.audit.overallScore}
+            className="border-emerald-400/35 bg-[#05060A]/80 text-emerald-300 backdrop-blur-md dark:bg-[#05060A]/80"
+          />
           <button
             type="button"
             onClick={(e) => {
@@ -48,10 +66,10 @@ export function DealCard({ deal }: DealCardProps) {
             }}
             aria-label={isSaved ? `Remove ${deal.name} from saved` : `Save ${deal.name}`}
             className={cn(
-              "inline-flex h-6 w-6 items-center justify-center rounded-full border transition-colors",
+              "inline-flex h-6 w-6 items-center justify-center rounded-full border backdrop-blur-md transition-colors",
               isSaved
-                ? "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
-                : "border-border-hairline bg-canvas text-ink-muted hover:text-ink"
+                ? "border-rose-400/50 bg-rose-500/25 text-rose-300"
+                : "border-white/15 bg-[#05060A]/75 text-slate-300 hover:text-white"
             )}
           >
             <Heart className={cn("h-3 w-3", isSaved && "fill-current")} />
@@ -59,21 +77,18 @@ export function DealCard({ deal }: DealCardProps) {
         </div>
       </div>
 
-      {/* Interactive-Style SaaS UI Preview */}
-      <Link href={`/deals/${deal.slug}`} className="block">
-        <DealMockup
-          type={deal.mockupType}
-          name={deal.name}
-          accentHex={deal.accentHex}
-          size="card"
-          className="transition-transform duration-300 group-hover:scale-[1.01]"
-        />
-      </Link>
+      {/* Editorial Body */}
+      <div className="mt-4 flex flex-1 flex-col px-1">
+        <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-ink-muted">
+          <span>{deal.category}</span>
+          <span className="tabular-nums">{deal.remainingAllocation} seats left</span>
+        </div>
 
-      {/* Body Copy */}
-      <div className="mt-4 flex flex-1 flex-col">
-        <Link href={`/deals/${deal.slug}`} className="group/title inline-flex items-center justify-between gap-2">
-          <h3 className="text-base font-semibold tracking-tight text-ink transition-colors group-hover/title:text-emerald-700 dark:group-hover/title:text-emerald-400">
+        <Link
+          href={`/deals/${deal.slug}`}
+          className="group/title mt-1.5 inline-flex items-center justify-between gap-2"
+        >
+          <h3 className="text-[17px] font-semibold tracking-tight text-ink transition-colors group-hover/title:text-emerald-600 dark:group-hover/title:text-emerald-400">
             {deal.name}
           </h3>
           <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-muted opacity-0 transition-all group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 group-hover/title:opacity-100" />
@@ -83,21 +98,23 @@ export function DealCard({ deal }: DealCardProps) {
           {deal.tagline}
         </p>
 
-        {/* Compliance & Telemetry Chips */}
+        {/* Subtle Metadata Chips */}
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="rounded border border-border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
-            {deal.audit.complianceBadges[0]}
-          </span>
-          <span className="rounded border border-border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
+          {deal.audit.complianceBadges.slice(0, 2).map((badge) => (
+            <span
+              key={badge}
+              className="rounded-md border border-border-hairline bg-subtle/60 px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+            >
+              {badge}
+            </span>
+          ))}
+          <span className="rounded-md border border-border-hairline bg-subtle/60 px-2 py-0.5 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
             {deal.audit.uptimeSla} SLA
-          </span>
-          <span className="rounded border border-border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[10px] text-ink-muted tabular-nums">
-            {deal.remainingAllocation} left
           </span>
         </div>
 
-        {/* Footer Price + Compare */}
-        <div className="mt-4 flex items-end justify-between border-t border-border-hairline pt-3.5">
+        {/* Footer Price & Actions */}
+        <div className="mt-4 flex items-end justify-between border-t border-border-hairline pt-3.5 pb-0.5">
           <div>
             <div className="flex items-baseline gap-1.5">
               <span className="font-mono text-lg font-semibold tracking-tight text-ink tabular-nums">
@@ -120,10 +137,10 @@ export function DealCard({ deal }: DealCardProps) {
               type="button"
               onClick={() => toggleCompare(deal.slug)}
               className={cn(
-                "inline-flex items-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-medium transition-colors",
+                "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors",
                 isComparing
-                  ? "border-emerald-600/30 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-950/50 dark:text-emerald-300"
-                  : "border-border-hairline bg-canvas text-ink-muted hover:border-ink/25 hover:text-ink"
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                  : "border-border-hairline bg-canvas/70 text-ink-muted hover:border-ink/25 hover:text-ink"
               )}
             >
               {isComparing ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
@@ -132,13 +149,13 @@ export function DealCard({ deal }: DealCardProps) {
 
             <Link
               href={`/deals/${deal.slug}`}
-              className="inline-flex items-center rounded-lg bg-ink px-2.5 py-1.5 text-[11px] font-medium text-canvas transition-opacity hover:opacity-90"
+              className="inline-flex items-center rounded-lg bg-ink px-3 py-1.5 text-[11px] font-semibold text-canvas transition-opacity hover:opacity-90"
             >
               Inspect
             </Link>
           </div>
         </div>
       </div>
-    </article>
+    </SpotlightCard>
   );
 }
