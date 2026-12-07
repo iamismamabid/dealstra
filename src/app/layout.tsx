@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import "@fontsource/plus-jakarta-sans/400.css";
+import "@fontsource/plus-jakarta-sans/500.css";
+import "@fontsource/plus-jakarta-sans/600.css";
+import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/600.css";
+import "./globals.css";
+import { StoreProvider } from "@/context/StoreContext";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { CartDrawer } from "@/components/CartDrawer";
+import { CommandPalette } from "@/components/CommandPalette";
+import { CompareBar } from "@/components/CompareBar";
+import { ToastContainer } from "@/components/ToastContainer";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Dealstra — Curated Lifetime Software, Audited & Escrow-Protected",
+    template: "%s | Dealstra",
+  },
+  description:
+    "The institutional lifetime SaaS exchange. Every product passes a 5-pillar technical & financial audit and is protected by segregated 60-day Escrow refunds.",
+};
+
+const themeInitScript = `
+(function() {
+  try {
+    var t = localStorage.getItem('dealstra_theme');
+    if (t === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (t === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-emerald-500/20 selection:text-ink">
+        <StoreProvider>
+          <Navbar />
+          <main className="min-h-[calc(100vh-4rem)]">{children}</main>
+          <Footer />
+          <CartDrawer />
+          <CommandPalette />
+          <CompareBar />
+          <ToastContainer />
+        </StoreProvider>
+      </body>
+    </html>
+  );
+}
