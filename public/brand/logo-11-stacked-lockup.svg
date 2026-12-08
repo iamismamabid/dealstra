@@ -1,15 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none">
   <defs>
     <radialGradient id="bg11" cx="50%" cy="38%" r="58%">
-      <stop offset="0%" stop-color="#0E241E" />
-      <stop offset="55%" stop-color="#080A10" />
-      <stop offset="100%" stop-color="#05060A" />
+      <stop offset="0%" stop-color="#092218" />
+      <stop offset="60%" stop-color="#04100B" />
+      <stop offset="100%" stop-color="#030A07" />
     </radialGradient>
-    <linearGradient id="plat11" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="55%" stop-color="#E2E8F0" />
-      <stop offset="100%" stop-color="#94A3B8" />
-    </linearGradient>
     <linearGradient id="rule11" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="transparent" />
       <stop offset="30%" stop-color="#10B981" />
@@ -18,35 +13,46 @@
     </linearGradient>
   </defs>
   <rect width="640" height="480" fill="url(#bg11)" />
-  <!-- Top Compass-Star Monolith Emblem -->
+  <!-- Chiseled 8-Facet Compass-Star Monolith Emblem -->
   <g transform="translate(232, 68) scale(4)">
-    <path d="M 22 2 Q 23.2 20.8 40 22 Q 23.2 23.2 22 42 Q 20.8 23.2 4 22 Q 20.8 20.8 22 2 Z" fill="url(#plat11)" />
-    <path d="M 27.1 15.1 L 35.6 8.4 L 28.9 16.9 Z" fill="url(#plat11)" />
-    <path d="M 28.9 27.1 L 35.6 35.6 L 27.1 28.9 Z" fill="url(#plat11)" />
-    <path d="M 16.9 28.9 L 8.4 35.6 L 15.1 27.1 Z" fill="url(#plat11)" />
-    <path d="M 15.1 16.9 L 8.4 8.4 L 16.9 15.1 Z" fill="url(#plat11)" />
-    <polygon points="22,18.6 25.4,22 22,25.4 18.6,22" fill="#10B981" />
+    <path d="M 22 2 L 22 22 L 17.2 17.2 Z" fill="#F6F9F2" />
+    <path d="M 22 2 L 26.8 17.2 L 22 22 Z" fill="#B6C6BA" />
+    <path d="M 42 22 L 26.8 17.2 L 22 22 Z" fill="#E3EBE3" />
+    <path d="M 42 22 L 22 22 L 26.8 26.8 Z" fill="#7D9185" />
+    <path d="M 22 42 L 17.2 26.8 L 22 22 Z" fill="#DCE5DC" />
+    <path d="M 22 42 L 22 22 L 26.8 26.8 Z" fill="#72867A" />
+    <path d="M 2 22 L 22 22 L 17.2 17.2 Z" fill="#F2F6EE" />
+    <path d="M 2 22 L 17.2 26.8 L 22 22 Z" fill="#9BB0A3" />
+    <path d="M 36.5 7.5 L 28.0 16.0 L 27.1 15.1 Z" fill="#EFF4EC" />
+    <path d="M 36.5 7.5 L 28.9 16.9 L 28.0 16.0 Z" fill="#8EA296" />
+    <path d="M 36.5 36.5 L 28.0 28.0 L 28.9 27.1 Z" fill="#D5DFD6" />
+    <path d="M 36.5 36.5 L 27.1 28.9 L 28.0 28.0 Z" fill="#768A7E" />
+    <path d="M 7.5 36.5 L 16.0 28.0 L 15.1 27.1 Z" fill="#E5EDE4" />
+    <path d="M 7.5 36.5 L 16.9 28.9 L 16.0 28.0 Z" fill="#8A9E92" />
+    <path d="M 7.5 7.5 L 16.0 16.0 L 16.9 15.1 Z" fill="#F4F8F0" />
+    <path d="M 7.5 7.5 L 15.1 16.9 L 16.0 16.0 Z" fill="#93A89B" />
   </g>
   <!-- Luminous Accent Rule -->
   <rect x="140" y="274" width="360" height="1.5" fill="url(#rule11)" opacity="0.7" />
-  <!-- Exact DEALSTRA Stencil Wordmark -->
-  <g transform="translate(100, 316) scale(1.5)">
-    <path d="M 0 11.2 H 5.6 V 40 H 0 Z" fill="url(#plat11)" />
-    <path d="M 0 2 H 12 A 19 19 0 0 1 12 40 H 8.8 V 34.4 H 12 A 13.4 13.4 0 0 0 12 7.6 H 0 Z" fill="url(#plat11)" />
-    <path d="M 38 2 H 68 V 7.6 H 38 Z" fill="url(#plat11)" />
-    <path d="M 42.5 18.2 H 68 V 23.8 H 42.5 Z" fill="url(#plat11)" />
-    <path d="M 38 34.4 H 68 V 40 H 38 Z" fill="url(#plat11)" />
-    <path d="M 88.2 2 H 93.8 L 109 40 H 103 L 91 10 L 86.4 21.5 H 80.4 Z" fill="url(#plat11)" />
-    <path d="M 79.1 24.7 H 93.5 L 95.7 30.3 H 82.9 L 79 40 H 73 Z" fill="url(#plat11)" />
-    <path d="M 115 2 H 120.6 V 31.2 H 115 Z" fill="url(#plat11)" />
-    <path d="M 115 34.4 H 141 V 40 H 115 Z" fill="url(#plat11)" />
-    <path d="M 176 2 H 158 C 150.5 2 147 6.2 147 12.2 C 147 17.8 150.5 20.6 157.5 22 L 164.5 23.4 L 166 18 L 158.5 16.5 C 154.2 15.6 152.6 14.3 152.6 12 C 152.6 9.3 154.6 7.6 158.5 7.6 H 176 Z" fill="url(#plat11)" />
-    <path d="M 169.5 19.2 L 168 24.6 C 171.2 25.5 172.4 27.1 172.4 29.8 C 172.4 32.7 170.3 34.4 166.5 34.4 H 148 V 40 H 167 C 174.5 40 178 35.6 178 29.6 C 178 24.1 174.8 20.7 169.5 19.2 Z" fill="url(#plat11)" />
-    <path d="M 183 2 H 215 V 7.6 H 183 Z" fill="url(#plat11)" />
-    <path d="M 196.2 10.8 H 201.8 V 40 H 196.2 Z" fill="url(#plat11)" />
-    <path d="M 221 10.8 H 226.6 V 40 H 221 Z" fill="url(#plat11)" />
-    <path d="M 221 2 H 239 A 11 11 0 0 1 239.5 24 L 251.5 40 H 245 L 234 24 H 229.8 V 18.4 H 239 A 5.4 5.4 0 0 0 239 7.6 H 221 Z" fill="url(#plat11)" />
-    <path d="M 272.2 2 H 277.8 L 293 40 H 287 L 275 10 L 270.4 21.5 H 264.4 Z" fill="url(#plat11)" />
-    <path d="M 263.1 24.7 H 277.5 L 279.7 30.3 H 266.9 L 263 40 H 257 Z" fill="url(#plat11)" />
+  <!-- Refined DEALSTRA Stencil Wordmark -->
+  <g transform="translate(100, 316) scale(1.5)" fill="#ECEFE3">
+    <path d="M 0 2 H 5.6 V 40 H 0 Z" />
+    <path d="M 8.8 2 H 12 A 19 19 0 0 1 12 40 H 8.8 V 34.4 H 12 A 13.4 13.4 0 0 0 12 7.6 H 8.8 Z" />
+    <path d="M 38 2 H 68 V 7.6 H 38 Z" />
+    <path d="M 38 18.2 H 68 V 23.8 H 38 Z" />
+    <path d="M 38 34.4 H 68 V 40 H 38 Z" />
+    <path d="M 88.2 2 H 93.8 L 109 40 H 103 L 91 10 L 79 40 H 73 Z" />
+    <path d="M 87.5 25.4 H 94.5 L 96.6 30.8 H 85.4 Z" />
+    <path d="M 115 2 H 120.6 V 31.2 H 115 Z" />
+    <path d="M 115 34.4 H 141 V 40 H 115 Z" />
+    <path d="M 176 2 H 158 C 150.5 2 147 6.2 147 12.2 C 147 17.8 150.5 20.6 157.5 22 L 164.5 23.4 L 166 18 L 158.5 16.5 C 154.2 15.6 152.6 14.3 152.6 12 C 152.6 9.3 154.6 7.6 158.5 7.6 H 176 Z" />
+    <path d="M 169.5 19.2 L 168 24.6 C 171.2 25.5 172.4 27.1 172.4 29.8 C 172.4 32.7 170.3 34.4 166.5 34.4 H 148 V 40 H 167 C 174.5 40 178 35.6 178 29.6 C 178 24.1 174.8 20.7 169.5 19.2 Z" />
+    <path d="M 183 2 H 215 V 7.6 H 183 Z" />
+    <path d="M 196.2 10.8 H 201.8 V 40 H 196.2 Z" />
+    <path d="M 221 2 H 226.6 V 40 H 221 Z" />
+    <path d="M 229.8 2 H 239 A 11 11 0 0 1 239 24 H 229.8 V 18.4 H 239 A 5.4 5.4 0 0 0 239 7.6 H 229.8 Z" />
+    <path d="M 237.5 26.8 H 243.8 L 251.5 40 H 245 Z" />
+    <path d="M 272.2 2 H 277.8 L 293 40 H 287 L 275 10 L 263 40 H 257 Z" />
+    <path d="M 271.5 25.4 H 278.5 L 280.6 30.8 H 269.4 Z" />
   </g>
 </svg>
