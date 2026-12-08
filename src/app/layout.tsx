@@ -30,6 +30,14 @@ export const metadata: Metadata = {
     description:
       "Flagship B2B software owned forever. Independently audited for runway, code uptime, and founder KYC.",
     type: "website",
+    images: [
+      {
+        url: "/brand/logo-full-lockup.jpg",
+        width: 1408,
+        height: 792,
+        alt: "Dealstra Audited Lifetime SaaS Exchange",
+      },
+    ],
   },
 };
 

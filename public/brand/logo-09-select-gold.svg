@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg9" cx="50%" cy="46%" r="56%">
+      <stop offset="0%" stop-color="#22190C" />
+      <stop offset="60%" stop-color="#07080D" />
+      <stop offset="100%" stop-color="#05060A" />
+    </radialGradient>
+    <linearGradient id="gold9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D6" />
+      <stop offset="45%" stop-color="#E4C07A" />
+      <stop offset="100%" stop-color="#8C672A" />
+    </linearGradient>
+    <linearGradient id="gold9b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7E4B4" />
+      <stop offset="100%" stop-color="#A67E38" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg9)" />
+  <!-- Stencil Crest Ring (4 Quadrant Arcs with Clean Gaps) -->
+  <path d="M 272 78 A 178 178 0 0 1 434 240" stroke="url(#gold9)" stroke-width="10" stroke-linecap="butt" />
+  <path d="M 434 272 A 178 178 0 0 1 272 434" stroke="url(#gold9b)" stroke-width="10" stroke-linecap="butt" />
+  <path d="M 240 434 A 178 178 0 0 1 78 272" stroke="url(#gold9)" stroke-width="10" stroke-linecap="butt" />
+  <path d="M 78 240 A 178 178 0 0 1 240 78" stroke="url(#gold9b)" stroke-width="10" stroke-linecap="butt" />
+  <!-- Delicate Inner Hairline Circle -->
+  <circle cx="256" cy="256" r="154" stroke="#E4C07A" stroke-opacity="0.22" stroke-width="1.5" />
+  <!-- Faceted Champagne-Gold 8-Ray Compass Star -->
+  <path d="M 256 104 Q 264 248 398 256 Q 264 264 256 408 Q 248 264 114 256 Q 248 248 256 104 Z" fill="url(#gold9)" />
+  <path d="M 288 196 L 358 154 L 306 214 Z" fill="url(#gold9)" />
+  <path d="M 306 298 L 358 358 L 288 316 Z" fill="url(#gold9)" />
+  <path d="M 224 316 L 154 358 L 206 298 Z" fill="url(#gold9)" />
+  <path d="M 206 214 L 154 154 L 224 196 Z" fill="url(#gold9)" />
+  <!-- Emerald Core Jewel -->
+  <polygon points="256,238 274,256 256,274 238,256" fill="#10B981" />
+  <polygon points="256,242 270,256 256,256" fill="#A7F3D0" opacity="0.7" />
+</svg>

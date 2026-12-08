@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg8" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0D2820" />
+      <stop offset="65%" stop-color="#07090F" />
+      <stop offset="100%" stop-color="#05060A" />
+    </radialGradient>
+    <linearGradient id="plat8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+    <linearGradient id="em8" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="50%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg8)" />
+  <!-- Left Split-Stencil Bracket Arms -->
+  <path d="M 196 108 H 136 L 96 148 V 236 H 124 V 160 L 148 136 H 196 Z" fill="url(#plat8)" />
+  <path d="M 96 276 V 364 L 136 404 H 196 V 376 H 148 L 124 352 V 276 Z" fill="url(#plat8)" />
+  <!-- Right Split-Stencil Bracket Arms -->
+  <path d="M 316 108 H 376 L 416 148 V 236 H 388 V 160 L 364 136 H 316 Z" fill="url(#plat8)" />
+  <path d="M 416 276 V 364 L 376 404 H 316 V 376 H 364 L 388 352 V 276 Z" fill="url(#plat8)" />
+  <!-- Emerald-Cut Octagon Crystal Vault Core -->
+  <polygon points="222,164 290,164 334,208 334,304 290,348 222,348 178,304 178,208" fill="url(#em8)" opacity="0.22" stroke="#34D399" stroke-width="2" />
+  <polygon points="234,192 278,192 308,222 308,290 278,320 234,320 204,290 204,222" fill="url(#em8)" />
+  <!-- Inner Facet Specular Highlight & Compass Glint -->
+  <polygon points="256,216 264,248 296,256 264,264 256,296 248,264 216,256 248,248" fill="#ECFDF5" />
+</svg>

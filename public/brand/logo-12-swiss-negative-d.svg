@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" fill="#05060A" />
+  <!-- Minimalist Swiss Stencil Capital D Silhouette -->
+  <path d="M 118 176 H 164 V 406 H 118 Z" fill="#F5F7FA" />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M 118 106 H 242 A 150 150 0 0 1 242 406 H 190 V 358 H 242 A 102 102 0 0 0 242 154 H 118 Z"
+    fill="#F5F7FA"
+  />
+  <!-- Negative-Space 4-Point Compass Star Floating Inside D -->
+  <path d="M 258 176 Q 264 250 334 256 Q 264 262 258 336 Q 252 262 182 256 Q 252 250 258 176 Z" fill="#F5F7FA" />
+  <polygon points="258,232 264,250 282,256 264,262 258,280 252,262 234,256 252,250" fill="#05060A" />
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg10" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#05060A" />
+    </radialGradient>
+    <linearGradient id="plat10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#D1D5DB" />
+      <stop offset="100%" stop-color="#6B7280" />
+    </linearGradient>
+    <linearGradient id="gold10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg10)" />
+  <!-- Exact Split-Stencil Geometric Capital D Centered -->
+  <g transform="translate(116, 86) scale(9)">
+    <path d="M 0 11.2 H 5.6 V 40 H 0 Z" fill="url(#plat10)" />
+    <path d="M 0 2 H 12 A 19 19 0 0 1 12 40 H 8.8 V 34.4 H 12 A 13.4 13.4 0 0 0 12 7.6 H 0 Z" fill="url(#plat10)" />
+  </g>
+  <!-- Nested 8-Ray Celestial Compass Star Inside D Bowl -->
+  <g transform="translate(174, 174) scale(3.75)">
+    <path d="M 22 4 Q 23.1 20.9 38 22 Q 23.1 23.1 22 40 Q 20.9 23.1 6 22 Q 20.9 20.9 22 4 Z" fill="url(#gold10)" />
+    <path d="M 26.8 15.6 L 34 10 L 28.4 17.2 Z" fill="#F8FAFC" />
+    <path d="M 28.4 26.8 L 34 34 L 26.8 28.4 Z" fill="#F8FAFC" />
+    <path d="M 17.2 28.4 L 10 34 L 15.6 26.8 Z" fill="#F8FAFC" />
+    <path d="M 15.6 17.2 L 10 10 L 17.2 15.6 Z" fill="#F8FAFC" />
+    <polygon points="22,19 25,22 22,25 19,22" fill="#10B981" />
+  </g>
+</svg>
