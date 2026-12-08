@@ -153,6 +153,11 @@ export function Footer() {
                     Submit for Audit
                   </Link>
                 </li>
+                <li>
+                  <Link href="/vendor" className="text-ink-muted transition-colors hover:text-ink">
+                    Vendor Dashboard
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
