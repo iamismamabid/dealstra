@@ -25,6 +25,17 @@ export const metadata: Metadata = {
   },
   description:
     "The institutional lifetime SaaS exchange. Every product passes a 5-pillar technical & financial audit and is protected by segregated 60-day Escrow refunds.",
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "lifetime software deals",
+    "SaaS lifetime deals",
+    "AppSumo alternative",
+    "audited SaaS deals",
+    "Dealstra",
+    "B2B software deals",
+  ],
   openGraph: {
     title: "Dealstra — Audited Lifetime Software Exchange",
     description:
@@ -65,6 +76,30 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Dealstra",
+              url: "https://dealstra.io",
+              logo: "https://dealstra.io/icon.svg",
+              sameAs: [],
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Dealstra",
+              url: "https://dealstra.io",
+            }),
+          }}
+        />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-emerald-500/20 selection:text-ink">
         <StoreProvider>
