@@ -8,6 +8,8 @@ import {
   Check,
   CheckCircle2,
   ChevronRight,
+  Copy,
+  ExternalLink,
   Heart,
   Lock,
   MessageSquare,
@@ -15,6 +17,7 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
+  X,
 } from "lucide-react";
 import { DealMockup } from "@/components/DealMockup";
 import { Reveal, SpotlightCard } from "@/components/MotionPrimitives";
@@ -42,6 +45,8 @@ export function DealDetailClient({ deal }: { deal: Deal }) {
   const [selectedTierId, setSelectedTierId] = useState<string>(defaultTier.id);
   const [showcaseView, setShowcaseView] = useState<ShowcaseView>("overview");
   const [activeTab, setActiveTab] = useState<DetailTab>("specs");
+  const [partnerModalOpen, setPartnerModalOpen] = useState(false);
+  const [copiedPromo, setCopiedPromo] = useState(false);
 
   const [teamSeats, setTeamSeats] = useState<number>(8);
   const [horizonYears, setHorizonYears] = useState<number>(3);
@@ -308,16 +313,35 @@ export function DealDetailClient({ deal }: { deal: Deal }) {
               </div>
 
               <div className="mt-5 space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => addToCart(deal.slug, selectedTier.id, true)}
-                  className="btn-orange-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all"
-                >
-                  <Lock className="h-4 w-4" />
-                  <span>
-                    Add {selectedTier.name} — {formatCurrency(effectivePrice)}
-                  </span>
-                </button>
+                {(() => {
+                  const partnerUrl = selectedTier.partnerCheckoutUrl ?? deal.partnerCheckoutUrl;
+                  return partnerUrl ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCopiedPromo(false);
+                        setPartnerModalOpen(true);
+                      }}
+                      className="btn-orange-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      <span>
+                        Claim {selectedTier.name} — {formatCurrency(effectivePrice)}
+                      </span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => addToCart(deal.slug, selectedTier.id, true)}
+                      className="btn-orange-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all"
+                    >
+                      <Lock className="h-4 w-4" />
+                      <span>
+                        Add {selectedTier.name} — {formatCurrency(effectivePrice)}
+                      </span>
+                    </button>
+                  );
+                })()}
 
                 {!isSelectMember && (
                   <Link
@@ -719,6 +743,97 @@ export function DealDetailClient({ deal }: { deal: Deal }) {
           )}
         </section>
       </div>
+
+      {/* Tracked Partner Checkout Modal */}
+      {partnerModalOpen && (selectedTier.partnerCheckoutUrl ?? deal.partnerCheckoutUrl) && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="partner-checkout-title"
+        >
+          <div className="glass-panel w-full max-w-md overflow-hidden rounded-3xl">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#0B0F17] px-6 py-4 text-white">
+              <div>
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                  Verified Partner Checkout
+                </div>
+                <h3 id="partner-checkout-title" className="mt-0.5 text-base font-semibold">
+                  {deal.name} · {selectedTier.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPartnerModalOpen(false)}
+                aria-label="Close partner checkout modal"
+                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-4 p-6">
+              <p className="text-xs leading-relaxed text-ink-muted">
+                You will complete checkout directly on {deal.name}&apos;s official payment page
+                under Dealstra&apos;s verified partner agreement and 60-day refund guarantee.
+              </p>
+
+              {deal.partnerPromoCode && (
+                <div className="rounded-xl border border-border-hairline bg-subtle p-3.5">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                    Exclusive Dealstra Promo Code
+                  </div>
+                  <div className="mt-1.5 flex items-center justify-between gap-2">
+                    <code className="font-mono text-sm font-bold tracking-wider text-ink">
+                      {deal.partnerPromoCode}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(deal.partnerPromoCode ?? "");
+                        setCopiedPromo(true);
+                      }}
+                      className="pill-indigo inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold"
+                    >
+                      {copiedPromo ? (
+                        <>
+                          <Check className="h-3 w-3" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          <span>Copy Code</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-col gap-2 pt-1">
+                <a
+                  href={selectedTier.partnerCheckoutUrl ?? deal.partnerCheckoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setPartnerModalOpen(false)}
+                  className="btn-orange-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+                >
+                  <span>Continue to Partner Checkout</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPartnerModalOpen(false)}
+                  className="rounded-xl border border-border-hairline px-4 py-2.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

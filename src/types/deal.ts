@@ -30,6 +30,7 @@ export interface DealTier {
   seats: string;
   highlights: string[];
   limits: Record<string, string>;
+  partnerCheckoutUrl?: string;
 }
 
 export interface VettingAudit {
@@ -100,6 +101,8 @@ export interface Deal {
   accentHex: string;
   spotlight?: boolean;
   editorsChoice?: boolean;
+  partnerCheckoutUrl?: string;
+  partnerPromoCode?: string;
   monthlyPerSeatPrice: number;
   remainingAllocation: number;
   totalAllocation: number;
