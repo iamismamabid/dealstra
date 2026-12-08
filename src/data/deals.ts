@@ -19,7 +19,12 @@ export const DEALS: Deal[] = [
       "KDPage is an all-in-one browser-based publishing studio for Amazon KDP creators—combining 35+ deterministic puzzle engines (Sudoku, Word Search, Crosswords, Shaped Mazes, Kakuro, Nonograms), kids' tracing workbooks, a full-wrap Cover Studio with live spine calculation, and a BookBuilder that exports print-ready 300 DPI PDF, Vector SVG, and 100% editable PowerPoint (.PPTX) interiors in minutes.",
     category: "Design & Creative",
     mockupType: "design-tokens",
-    coverImage: "/images/deal-design.jpg",
+    coverImage: "/images/kdpage-cover.jpg",
+    galleryImages: [
+      "/images/kdpage-cover.jpg",
+      "/images/kdpage-mazes.jpg",
+      "/images/kdpage-crosswords.jpg",
+    ],
     heroMetric: "35+ Puzzle Engines · 300 DPI PDF & PPTX",
     accentHex: "#4F46E5",
     spotlight: true,

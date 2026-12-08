@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -196,6 +197,25 @@ export function DealDetailClient({ deal }: { deal: Deal }) {
                 view={showcaseView}
                 priority
               />
+
+              {deal.galleryImages && deal.galleryImages.length > 0 && (
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {deal.galleryImages.map((src, idx) => (
+                    <div
+                      key={src}
+                      className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border-hairline bg-[#05060A]"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${deal.name} studio showcase ${idx + 1}`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-300 hover:scale-105"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Verified Founder & Compliance Card */}
