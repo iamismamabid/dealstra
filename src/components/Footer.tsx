@@ -115,6 +115,21 @@ export function Footer() {
                     Abandonware Pledge
                   </Link>
                 </li>
+                <li>
+                  <Link href="/refund-policy" className="text-ink-muted transition-colors hover:text-ink">
+                    Refund Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="text-ink-muted transition-colors hover:text-ink">
+                    Terms of Service
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className="text-ink-muted transition-colors hover:text-ink">
+                    Privacy Policy
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -173,9 +188,17 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border-hairline pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
           <div>© 2026 Dealstra Inc. Institutional Software Exchange. All audits independently logged.</div>
-          <div className="flex items-center gap-5 font-mono text-[11px]">
+          <div className="flex flex-wrap items-center gap-5 font-mono text-[11px]">
+            <Link href="/terms" className="transition-colors hover:text-ink">
+              Terms
+            </Link>
+            <Link href="/privacy" className="transition-colors hover:text-ink">
+              Privacy
+            </Link>
+            <Link href="/refund-policy" className="transition-colors hover:text-ink">
+              60-Day Refund Policy
+            </Link>
             <span>ESCROW LEDGER: VERIFIED</span>
-            <span>AUDIT STANDARD v2.4</span>
           </div>
         </div>
       </div>
