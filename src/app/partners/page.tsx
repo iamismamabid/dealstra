@@ -53,9 +53,9 @@ export default function PartnersPage() {
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const record = submitPartnerApplication({
+    const record = await submitPartnerApplication({
       productName: productName.trim() || "Untitled SaaS",
       websiteUrl: websiteUrl.trim() || "https://example.com",
       category,
@@ -106,7 +106,7 @@ export default function PartnersPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#apply"
-                className="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+                className="btn-orange-cta inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all"
               >
                 <span>Submit SaaS for Audit</span>
                 <ArrowRight className="h-4 w-4" />
@@ -152,7 +152,7 @@ export default function PartnersPage() {
       </section>
 
       {/* Interactive Founder Payout Estimator */}
-      <section id="estimator" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="estimator" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
@@ -279,7 +279,7 @@ export default function PartnersPage() {
       </section>
 
       {/* 3-Step SaaS Vetting Application Wizard */}
-      <section id="apply" className="mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
+      <section id="apply" className="scroll-mt-28 mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
         <div className="glass-panel rounded-3xl p-6 sm:p-10">
           {submittedApp ? (
             <div className="text-center">

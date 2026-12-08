@@ -96,7 +96,7 @@ export default function VaultPage() {
 
           <Link
             href="/#catalog"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2.5 text-xs font-semibold text-canvas transition-opacity hover:opacity-90"
+            className="btn-orange-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all"
           >
             <span>Add More Tools</span>
             <ArrowRight className="h-3.5 w-3.5" />

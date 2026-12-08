@@ -91,7 +91,7 @@ export default function TrustPage() {
       </section>
 
       {/* Escrow & Abandonware Pillars */}
-      <section id="escrow" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="escrow" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="glass-panel rounded-3xl p-7 sm:p-8">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
@@ -123,7 +123,7 @@ export default function TrustPage() {
             </div>
           </div>
 
-          <div id="abandonware" className="glass-panel rounded-3xl p-7 sm:p-8">
+          <div id="abandonware" className="scroll-mt-28 glass-panel rounded-3xl p-7 sm:p-8">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/12 text-amber-700 dark:text-amber-300">
               <Umbrella className="h-5 w-5" />
             </div>

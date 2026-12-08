@@ -16,12 +16,12 @@
 }
 
 :root {
-  --canvas: #fafaf9;
+  --canvas: #ffffff;
   --surface: #ffffff;
-  --subtle: #f2f1ec;
-  --border-hairline: #e4e2da;
-  --ink: #0b0f17;
-  --ink-muted: #525866;
+  --subtle: #f8fafc;
+  --border-hairline: #e2e8f0;
+  --ink: #0f172a;
+  --ink-muted: #475569;
   color-scheme: light;
 }
 
@@ -50,11 +50,47 @@ body {
   overflow-x: hidden;
 }
 
-/* Specular luxury glass panel (Apple Pro / Linear card surface) */
+/* Signature Tangerine-Orange Gradient Primary CTA */
+.btn-orange-cta {
+  background: linear-gradient(90deg, #ff7a18 0%, #f97316 50%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 28px -10px rgba(249, 115, 22, 0.55);
+}
+
+.btn-orange-cta:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 16px 32px -10px rgba(234, 88, 12, 0.62);
+}
+
+/* Signature Violet-Indigo Gradient Header CTA */
+.btn-violet-cta {
+  background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 20px -6px rgba(124, 58, 237, 0.52);
+}
+
+.btn-violet-cta:hover {
+  filter: brightness(1.08);
+}
+
+/* Soft Indigo-Blue Category & Audience Pill */
+.pill-indigo {
+  background-color: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #4338ca;
+}
+
+.dark .pill-indigo {
+  background-color: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(165, 180, 252, 0.28);
+  color: #c7d2fe;
+}
+
+/* Crisp gallery surface on Pure White Light, Specular glass on Dark */
 .glass-panel {
   background-color: var(--surface);
   border: 1px solid var(--border-hairline);
-  box-shadow: 0 12px 32px -18px rgba(11, 15, 23, 0.08);
+  box-shadow: 0 10px 30px -16px rgba(15, 23, 42, 0.08);
 }
 
 .dark .glass-panel {
@@ -69,9 +105,9 @@ body {
     0 24px 54px -24px rgba(0, 0, 0, 0.78);
 }
 
-/* Subtle champagne-ivory metallic text gradient for serif italics */
+/* High-contrast Editorial Display Accent */
 .text-champagne-gradient {
-  background: linear-gradient(135deg, #0b0f17 0%, #6b4f1d 52%, #b45309 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #4338ca 52%, #7c3aed 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -84,11 +120,11 @@ body {
   color: transparent;
 }
 
-/* Volumetric studio rim lighting behind Hero & Spotlight stages */
+/* Airy clean mist on Pure White Light; deep volumetric rim glow on Dark */
 .bg-cinema-glow {
   background-image:
-    radial-gradient(ellipse 68% 55% at 50% -10%, rgba(16, 185, 129, 0.09), transparent 70%),
-    radial-gradient(ellipse 46% 40% at 82% 18%, rgba(212, 175, 55, 0.08), transparent 72%);
+    radial-gradient(ellipse 68% 50% at 50% -10%, rgba(99, 102, 241, 0.06), transparent 72%),
+    radial-gradient(ellipse 46% 38% at 84% 12%, rgba(249, 115, 22, 0.05), transparent 72%);
 }
 
 .dark .bg-cinema-glow {
@@ -97,9 +133,9 @@ body {
     radial-gradient(ellipse 48% 44% at 82% 20%, rgba(212, 175, 55, 0.11), transparent 72%);
 }
 
-/* Fine studio dot matrix */
+/* Fine architectural dot matrix */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(11, 15, 23, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -108,11 +144,10 @@ body {
   background-size: 24px 24px;
 }
 
-/* Legacy editorial hairline grid kept for trust & subpages */
 .bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(11, 15, 23, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 15, 23, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -127,7 +162,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

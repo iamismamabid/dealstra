@@ -311,7 +311,7 @@ export function DealDetailClient({ deal }: { deal: Deal }) {
                 <button
                   type="button"
                   onClick={() => addToCart(deal.slug, selectedTier.id, true)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3.5 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
+                  className="btn-orange-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all"
                 >
                   <Lock className="h-4 w-4" />
                   <span>

@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String               @id @default(cuid())
+  email          String               @unique
+  name           String
+  passwordHash   String
+  role           String               @default("BUYER")
+  isSelectMember Boolean              @default(false)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  licenses       VaultLicense[]
+  applications   PartnerApplication[]
+  questions      DealQuestion[]
+}
+
+model VaultLicense {
+  id                  String   @id @default(cuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dealSlug            String
+  dealName            String
+  category            String
+  tierName            String
+  pricePaid           Int
+  retailAnnualValue   Int
+  licenseKey          String   @unique
+  purchasedAt         String
+  escrowDaysTotal     Int      @default(60)
+  escrowDaysRemaining Int      @default(60)
+  status              String   @default("active")
+  refundReason        String?
+  refundedAt          String?
+  redeemed            Boolean  @default(false)
+  stripeSessionId     String?
+  createdAt           DateTime @default(now())
+}
+
+model PartnerApplication {
+  id                String   @id @default(cuid())
+  referenceId       String   @unique
+  userId            String?
+  user              User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  productName       String
+  websiteUrl        String
+  category          String
+  currentMrr        String
+  proposedTierPrice Int
+  allocationCap     Int
+  supportSla        String
+  complianceJson    String
+  founderName       String
+  founderEmail      String
+  status            String   @default("Under Dossier Review")
+  createdAt         DateTime @default(now())
+}
+
+model DealQuestion {
+  id             String   @id @default(cuid())
+  dealSlug       String
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  questionAuthor String
+  questionRole   String
+  question       String
+  answer         String?
+  answeredAt     String?
+  createdAt      DateTime @default(now())
+}

@@ -7,6 +7,7 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Loader2,
   Lock,
   Minus,
   Plus,
@@ -31,10 +32,12 @@ export function CartDrawer() {
     checkout,
     isSelectMember,
     toggleSelectMember,
+    capabilities,
     pushToast,
   } = useStore();
 
   const [mintedReceipt, setMintedReceipt] = useState<VaultLicense[] | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   if (!cartOpen) return null;
@@ -68,10 +71,17 @@ export function CartDrawer() {
     setMintedReceipt(null);
   };
 
-  const handleCheckout = () => {
-    const minted = checkout();
-    if (minted.length > 0) {
-      setMintedReceipt(minted);
+  const handleCheckout = async () => {
+    setSubmitting(true);
+    try {
+      const result = await checkout();
+      if (result.mode === "escrow_demo" && result.licenses && result.licenses.length > 0) {
+        setMintedReceipt(result.licenses);
+      } else if (result.error) {
+        pushToast("Checkout notice", result.error, "neutral");
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -87,10 +97,15 @@ export function CartDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div
+      className="fixed inset-0 z-50 flex justify-end"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shopping Bag"
+    >
       <div
         onClick={handleClose}
-        className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-black/45 backdrop-blur-xs transition-opacity"
       />
 
       <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-border-hairline bg-surface shadow-2xl animate-slide-in-right">
@@ -116,7 +131,7 @@ export function CartDrawer() {
         {mintedReceipt ? (
           <div className="flex flex-1 flex-col justify-between overflow-y-auto p-5">
             <div>
-              <div className="rounded-2xl border border-emerald-600/25 bg-emerald-50/70 p-4 dark:border-emerald-500/30 dark:bg-emerald-950/35">
+              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                   <div>
@@ -138,14 +153,16 @@ export function CartDrawer() {
                 {mintedReceipt.map((lic) => (
                   <div
                     key={lic.id}
-                    className="rounded-xl border border-border-hairline bg-canvas p-3.5"
+                    className="rounded-xl border border-border-hairline bg-subtle p-3.5"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-ink">{lic.dealName}</span>
                       <span className="text-[11px] text-ink-muted">{lic.tierName}</span>
                     </div>
                     <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-border-hairline bg-surface px-3 py-2">
-                      <code className="font-mono text-xs font-medium text-ink">{lic.licenseKey}</code>
+                      <code className="font-mono text-xs font-medium text-ink">
+                        {lic.licenseKey}
+                      </code>
                       <button
                         type="button"
                         onClick={() => handleCopyKey(lic.id, lic.licenseKey)}
@@ -173,7 +190,7 @@ export function CartDrawer() {
               <Link
                 href="/vault"
                 onClick={handleClose}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+                className="btn-orange-cta flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all"
               >
                 <span>Open My License Vault</span>
                 <ArrowRight className="h-4 w-4" />
@@ -181,7 +198,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={handleClose}
-                className="w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+                className="w-full rounded-xl border border-border-hairline bg-subtle px-4 py-2.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
               >
                 Continue Exploring
               </button>
@@ -200,7 +217,7 @@ export function CartDrawer() {
             <Link
               href="/#catalog"
               onClick={handleClose}
-              className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2.5 text-xs font-medium text-canvas"
+              className="btn-orange-cta mt-5 inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold"
             >
               <span>Browse Audited Deals</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -214,7 +231,7 @@ export function CartDrawer() {
                 className={
                   isSelectMember
                     ? "rounded-xl border border-amber-500/30 bg-amber-500/10 p-3"
-                    : "rounded-xl border border-border-hairline bg-canvas p-3"
+                    : "rounded-xl border border-border-hairline bg-subtle p-3"
                 }
               >
                 <div className="flex items-center justify-between gap-2">
@@ -228,7 +245,7 @@ export function CartDrawer() {
                   </div>
                   <button
                     type="button"
-                    onClick={toggleSelectMember}
+                    onClick={() => void toggleSelectMember()}
                     className="rounded-lg border border-border-hairline bg-surface px-2 py-1 text-[11px] font-medium text-ink transition-colors hover:border-ink/30"
                   >
                     {isSelectMember ? "Pause Pass" : "Preview Select"}
@@ -241,7 +258,7 @@ export function CartDrawer() {
                 return (
                   <div
                     key={`${deal.slug}-${tier.id}`}
-                    className="rounded-xl border border-border-hairline bg-canvas p-3.5"
+                    className="rounded-xl border border-border-hairline bg-subtle p-3.5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -307,16 +324,20 @@ export function CartDrawer() {
             </div>
 
             {/* Footer Totals & Escrow Checkout */}
-            <div className="border-t border-border-hairline bg-canvas p-5">
+            <div className="border-t border-border-hairline bg-subtle p-5">
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between text-ink-muted">
                   <span>Retail Annual Value Replaced</span>
-                  <span className="font-mono tabular-nums">{formatCurrency(retailAnnualTotal)}/yr</span>
+                  <span className="font-mono tabular-nums">
+                    {formatCurrency(retailAnnualTotal)}/yr
+                  </span>
                 </div>
                 {selectSavings > 0 && (
                   <div className="flex justify-between text-amber-700 dark:text-amber-300">
                     <span>Dealstra Select Savings (10%)</span>
-                    <span className="font-mono tabular-nums">-{formatCurrency(selectSavings)}</span>
+                    <span className="font-mono tabular-nums">
+                      -{formatCurrency(selectSavings)}
+                    </span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-border-hairline pt-2 text-sm font-semibold text-ink">
@@ -327,11 +348,20 @@ export function CartDrawer() {
 
               <button
                 type="button"
-                onClick={handleCheckout}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+                disabled={submitting}
+                onClick={() => void handleCheckout()}
+                className="btn-orange-cta mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all disabled:opacity-60"
               >
-                <Lock className="h-3.5 w-3.5" />
-                <span>Complete Escrow Checkout</span>
+                {submitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Lock className="h-3.5 w-3.5" />
+                )}
+                <span>
+                  {capabilities.stripeConfigured
+                    ? "Proceed to Stripe Checkout"
+                    : "Complete Escrow Checkout"}
+                </span>
               </button>
 
               <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-ink-muted">

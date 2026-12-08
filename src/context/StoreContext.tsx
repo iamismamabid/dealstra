@@ -20,6 +20,26 @@ import {
 
 type ThemeMode = "light" | "dark";
 
+export interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+  isSelectMember: boolean;
+}
+
+export interface BackendCapabilities {
+  databaseConnected: boolean;
+  stripeConfigured: boolean;
+}
+
+export interface CheckoutResult {
+  mode: "stripe" | "escrow_demo";
+  url?: string;
+  licenses?: VaultLicense[];
+  error?: string;
+}
+
 interface PersistedSnapshot {
   theme: ThemeMode;
   cart: CartItem[];
@@ -36,6 +56,12 @@ interface StoreContextValue {
   mounted: boolean;
   toggleTheme: () => void;
 
+  user: AuthUser | null;
+  authLoading: boolean;
+  capabilities: BackendCapabilities;
+  refreshAuth: () => Promise<void>;
+  logout: () => Promise<void>;
+
   cart: CartItem[];
   cartCount: number;
   cartOpen: boolean;
@@ -44,14 +70,14 @@ interface StoreContextValue {
   removeFromCart: (dealSlug: string, tierId: string) => void;
   updateQuantity: (dealSlug: string, tierId: string, quantity: number) => void;
   clearCart: () => void;
-  checkout: () => VaultLicense[];
+  checkout: () => Promise<CheckoutResult>;
 
   vaultLicenses: VaultLicense[];
-  toggleRedeemLicense: (licenseId: string) => void;
-  refundLicense: (licenseId: string, reason: string) => void;
+  toggleRedeemLicense: (licenseId: string) => Promise<void>;
+  refundLicense: (licenseId: string, reason: string) => Promise<void>;
 
   isSelectMember: boolean;
-  toggleSelectMember: () => void;
+  toggleSelectMember: () => Promise<void>;
 
   compareSlugs: string[];
   toggleCompare: (slug: string) => void;
@@ -68,10 +94,10 @@ interface StoreContextValue {
   partnerApplications: PartnerApplication[];
   submitPartnerApplication: (
     app: Omit<PartnerApplication, "id" | "submittedAt" | "status">
-  ) => PartnerApplication;
+  ) => Promise<PartnerApplication>;
 
   customQuestions: Record<string, FounderQA[]>;
-  addDealQuestion: (slug: string, author: string, role: string, question: string) => void;
+  addDealQuestion: (slug: string, author: string, role: string, question: string) => Promise<void>;
 
   toasts: ToastItem[];
   pushToast: (title: string, description?: string, tone?: ToastItem["tone"]) => void;
@@ -92,7 +118,7 @@ const STORAGE_KEYS = {
 };
 
 const SERVER_SNAPSHOT: PersistedSnapshot = {
-  theme: "dark",
+  theme: "light",
   cart: [],
   vaultLicenses: DEFAULT_VAULT_LICENSES,
   isSelectMember: false,
@@ -118,8 +144,7 @@ const listeners = new Set<() => void>();
 function initClientSnapshot(): PersistedSnapshot {
   if (clientSnapshot) return clientSnapshot;
   const storedTheme = window.localStorage.getItem(STORAGE_KEYS.theme) as ThemeMode | null;
-  const isDarkDom = document.documentElement.classList.contains("dark");
-  const resolvedTheme: ThemeMode = storedTheme ?? (isDarkDom ? "dark" : "dark");
+  const resolvedTheme: ThemeMode = storedTheme === "dark" ? "dark" : "light";
 
   clientSnapshot = {
     theme: resolvedTheme,
@@ -164,7 +189,7 @@ function updatePersistedSnapshot(
     window.localStorage.setItem(STORAGE_KEYS.partners, JSON.stringify(next.partnerApplications));
     window.localStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(next.customQuestions));
   } catch {
-    // Ignore storage quota issues gracefully
+    // Ignore storage quota issues cleanly
   }
 
   document.documentElement.classList.toggle("dark", next.theme === "dark");
@@ -186,17 +211,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     getServerSnapshot
   );
 
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [capabilities, setCapabilities] = useState<BackendCapabilities>({
+    databaseConnected: false,
+    stripeConfigured: false,
+  });
+
   const [cartOpen, setCartOpen] = useState(false);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
-  // Keep DOM dark class synchronized with persisted theme
   useEffect(() => {
     document.documentElement.classList.toggle("dark", store.theme === "dark");
   }, [store.theme]);
 
-  // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -207,6 +237,70 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  const refreshAuth = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        user: AuthUser | null;
+        capabilities?: BackendCapabilities;
+      };
+      if (data.capabilities) {
+        setCapabilities(data.capabilities);
+      }
+      setUser(data.user);
+
+      if (data.user) {
+        updatePersistedSnapshot((prev) => ({
+          ...prev,
+          isSelectMember: data.user!.isSelectMember,
+        }));
+
+        const [vaultRes, appsRes] = await Promise.all([
+          fetch("/api/vault", { cache: "no-store" }),
+          fetch("/api/partners/applications", { cache: "no-store" }),
+        ]);
+
+        if (vaultRes.ok) {
+          const vaultData = (await vaultRes.json()) as { licenses?: VaultLicense[] };
+          if (Array.isArray(vaultData.licenses)) {
+            updatePersistedSnapshot((prev) => ({
+              ...prev,
+              vaultLicenses: vaultData.licenses!,
+            }));
+          }
+        }
+        if (appsRes.ok) {
+          const appsData = (await appsRes.json()) as {
+            applications?: PartnerApplication[];
+          };
+          if (Array.isArray(appsData.applications)) {
+            updatePersistedSnapshot((prev) => ({
+              ...prev,
+              partnerApplications: appsData.applications!,
+            }));
+          }
+        }
+      }
+    } catch {
+      // Keep local fallback gracefully
+    } finally {
+      setAuthLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        void refreshAuth();
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [refreshAuth]);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -222,6 +316,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     },
     []
   );
+
+  const logout = useCallback(async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {
+      // Ignore network errors
+    }
+    setUser(null);
+    updatePersistedSnapshot((prev) => ({
+      ...prev,
+      vaultLicenses: DEFAULT_VAULT_LICENSES,
+    }));
+    pushToast("Signed out", "Switched back to guest Vault preview.", "neutral");
+  }, [pushToast]);
 
   const toggleTheme = useCallback(() => {
     updatePersistedSnapshot((prev) => ({
@@ -283,8 +391,48 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     updatePersistedSnapshot((prev) => ({ ...prev, cart: [] }));
   }, []);
 
-  const checkout = useCallback((): VaultLicense[] => {
+  const checkout = useCallback(async (): Promise<CheckoutResult> => {
     const current = initClientSnapshot();
+    if (current.cart.length === 0) {
+      return { mode: "escrow_demo", error: "Your bag is empty." };
+    }
+
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: current.cart,
+          isSelectMember: current.isSelectMember,
+        }),
+      });
+
+      if (res.ok) {
+        const data = (await res.json()) as CheckoutResult;
+        if (data.mode === "stripe" && data.url) {
+          window.location.assign(data.url);
+          return data;
+        }
+        if (data.mode === "escrow_demo" && Array.isArray(data.licenses)) {
+          updatePersistedSnapshot((prev) => ({
+            ...prev,
+            vaultLicenses: [...data.licenses!, ...prev.vaultLicenses],
+            cart: [],
+          }));
+          const count = data.licenses.length;
+          const escrowDays = current.isSelectMember ? 90 : 60;
+          pushToast(
+            `${count} Lifetime ${count === 1 ? "License" : "Licenses"} Minted`,
+            `Secured with ${escrowDays}-day Escrow Protection in your Vault.`,
+            "emerald"
+          );
+          return data;
+        }
+      }
+    } catch {
+      // Fall back to deterministic local minting if offline
+    }
+
     const minted: VaultLicense[] = [];
     const escrowDays = current.isSelectMember ? 90 : 60;
     const today = new Date().toISOString().slice(0, 10);
@@ -328,13 +476,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       );
     }
 
-    return minted;
+    return { mode: "escrow_demo", licenses: minted };
   }, [pushToast]);
 
   const toggleRedeemLicense = useCallback(
-    (licenseId: string) => {
+    async (licenseId: string) => {
       let toggledDeal = "";
       let nextRedeemed = false;
+
+      if (user) {
+        try {
+          await fetch("/api/vault", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ licenseId, action: "toggle_redeem" }),
+          });
+        } catch {
+          // Proceed with local update
+        }
+      }
 
       updatePersistedSnapshot((prev) => ({
         ...prev,
@@ -354,14 +514,26 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         );
       }
     },
-    [pushToast]
+    [pushToast, user]
   );
 
   const refundLicense = useCallback(
-    (licenseId: string, reason: string) => {
+    async (licenseId: string, reason: string) => {
       const today = new Date().toISOString().slice(0, 10);
       let refundedDeal = "";
       let refundedAmount = 0;
+
+      if (user) {
+        try {
+          await fetch("/api/vault", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ licenseId, action: "refund", refundReason: reason }),
+          });
+        } catch {
+          // Proceed with local update
+        }
+      }
 
       updatePersistedSnapshot((prev) => ({
         ...prev,
@@ -386,10 +558,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         );
       }
     },
-    [pushToast]
+    [pushToast, user]
   );
 
-  const toggleSelectMember = useCallback(() => {
+  const toggleSelectMember = useCallback(async () => {
+    if (user) {
+      try {
+        const res = await fetch("/api/membership", { method: "POST" });
+        if (res.ok) {
+          const data = (await res.json()) as { isSelectMember: boolean };
+          setUser((prev) => (prev ? { ...prev, isSelectMember: data.isSelectMember } : null));
+        }
+      } catch {
+        // Fallback locally
+      }
+    }
+
     const next = updatePersistedSnapshot((prev) => ({
       ...prev,
       isSelectMember: !prev.isSelectMember,
@@ -402,7 +586,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         : "Standard 60-day Escrow pricing restored.",
       next ? "gold" : "neutral"
     );
-  }, [pushToast]);
+  }, [pushToast, user]);
 
   const toggleCompare = useCallback(
     (slug: string) => {
@@ -461,13 +645,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const submitPartnerApplication = useCallback(
-    (app: Omit<PartnerApplication, "id" | "submittedAt" | "status">): PartnerApplication => {
-      const created: PartnerApplication = {
+    async (
+      app: Omit<PartnerApplication, "id" | "submittedAt" | "status">
+    ): Promise<PartnerApplication> => {
+      let created: PartnerApplication = {
         ...app,
         id: `DLS-APP-2026-${Math.floor(1000 + Math.random() * 9000)}`,
         submittedAt: new Date().toISOString().slice(0, 10),
         status: "Under Dossier Review",
       };
+
+      try {
+        const res = await fetch("/api/partners/applications", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(app),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { application?: PartnerApplication };
+          if (data.application) created = data.application;
+        }
+      } catch {
+        // Fallback locally
+      }
+
       updatePersistedSnapshot((prev) => ({
         ...prev,
         partnerApplications: [created, ...prev.partnerApplications],
@@ -483,14 +684,29 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const addDealQuestion = useCallback(
-    (slug: string, author: string, role: string, question: string) => {
-      const entry: FounderQA = {
+    async (slug: string, author: string, role: string, question: string) => {
+      let entry: FounderQA = {
         id: `qa-user-${Date.now()}`,
-        questionAuthor: author.trim() || "Verified Member",
+        questionAuthor: author.trim() || user?.name || "Verified Member",
         questionRole: role.trim() || "Dealstra Buyer",
         question: question.trim(),
         askedAt: new Date().toISOString().slice(0, 10),
       };
+
+      try {
+        const res = await fetch(`/api/deals/${slug}/questions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ author, role, question }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { question?: FounderQA };
+          if (data.question) entry = data.question;
+        }
+      } catch {
+        // Fallback locally
+      }
+
       updatePersistedSnapshot((prev) => ({
         ...prev,
         customQuestions: {
@@ -504,7 +720,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         "emerald"
       );
     },
-    [pushToast]
+    [pushToast, user]
   );
 
   const cartCount = store.cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -515,6 +731,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         theme: store.theme,
         mounted,
         toggleTheme,
+        user,
+        authLoading,
+        capabilities,
+        refreshAuth,
+        logout,
         cart: store.cart,
         cartCount,
         cartOpen,
