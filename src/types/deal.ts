@@ -101,6 +101,7 @@ export interface Deal {
   accentHex: string;
   spotlight?: boolean;
   editorsChoice?: boolean;
+  isSample?: boolean;
   partnerCheckoutUrl?: string;
   partnerPromoCode?: string;
   monthlyPerSeatPrice: number;

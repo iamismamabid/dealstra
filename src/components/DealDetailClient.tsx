@@ -39,6 +39,7 @@ export function DealDetailClient({ deal }: { deal: Deal }) {
     toggleSaved,
     customQuestions,
     addDealQuestion,
+    pushToast,
   } = useStore();
 
   const defaultTier = deal.tiers.find((t) => t.recommended) ?? deal.tiers[0];
@@ -315,21 +316,42 @@ export function DealDetailClient({ deal }: { deal: Deal }) {
               <div className="mt-5 space-y-2.5">
                 {(() => {
                   const partnerUrl = selectedTier.partnerCheckoutUrl ?? deal.partnerCheckoutUrl;
-                  return partnerUrl ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCopiedPromo(false);
-                        setPartnerModalOpen(true);
-                      }}
-                      className="btn-orange-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      <span>
-                        Claim {selectedTier.name} — {formatCurrency(effectivePrice)}
-                      </span>
-                    </button>
-                  ) : (
+                  if (partnerUrl) {
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCopiedPromo(false);
+                          setPartnerModalOpen(true);
+                        }}
+                        className="btn-orange-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        <span>
+                          Claim {selectedTier.name} — {formatCurrency(effectivePrice)}
+                        </span>
+                      </button>
+                    );
+                  }
+                  if (deal.isSample) {
+                    return (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          pushToast(
+                            "Added to Cohort Waitlist",
+                            `We will notify you as soon as ${deal.name} opens for live checkout.`,
+                            "emerald"
+                          )
+                        }
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-border-hairline bg-subtle px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink/30"
+                      >
+                        <Lock className="h-4 w-4 text-emerald-500" />
+                        <span>Cohort Opening Soon — Notify Me</span>
+                      </button>
+                    );
+                  }
+                  return (
                     <button
                       type="button"
                       onClick={() => addToCart(deal.slug, selectedTier.id, true)}

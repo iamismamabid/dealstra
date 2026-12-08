@@ -22,6 +22,7 @@ export const DEALS: Deal[] = [
     coverImage: "/images/deal-design.jpg",
     heroMetric: "35+ Puzzle Engines · 300 DPI PDF & PPTX",
     accentHex: "#4F46E5",
+    spotlight: true,
     editorsChoice: true,
     partnerCheckoutUrl: "https://kdpage.com/ltd?ref=dealstra",
     monthlyPerSeatPrice: 19.99,
@@ -163,6 +164,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "veltrix-ai",
+    isSample: true,
     name: "Veltrix AI",
     tagline: "Deterministic multi-agent B2B workflow orchestration with human-in-the-loop approvals.",
     description:
@@ -172,7 +174,6 @@ export const DEALS: Deal[] = [
     coverImage: "/images/deal-ai.jpg",
     heroMetric: "99.99% SLA · Zero-Retention AI",
     accentHex: "#059669",
-    spotlight: true,
     editorsChoice: true,
     monthlyPerSeatPrice: 59,
     remainingAllocation: 114,
@@ -351,6 +352,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "chronicle-studio",
+    isSample: true,
     name: "Chronicle Studio",
     tagline: "Interactive executive docs, investor data rooms, and living client portals that close deals.",
     description:
@@ -512,6 +514,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "pulsegrid",
+    isSample: true,
     name: "PulseGrid",
     tagline: "Cookieless, sub-second product analytics, conversion funnels & privacy-safe session replay.",
     description:
@@ -672,6 +675,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "kova-design",
+    isSample: true,
     name: "Kova Design",
     tagline: "Bi-directional Figma token compiler and production React/Tailwind component workspace.",
     description:
@@ -822,6 +826,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "aegisvault",
+    isSample: true,
     name: "AegisVault",
     tagline: "Continuous SOC2 Type II, ISO 27001 & GDPR readiness automation with live Trust Center.",
     description:
@@ -974,6 +979,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "meridian-crm",
+    isSample: true,
     name: "Meridian CRM",
     tagline: "Relationship-first revenue pipeline built for boutique agencies, studios & B2B consultants.",
     description:
@@ -1117,6 +1123,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "traceline",
+    isSample: true,
     name: "TraceLine",
     tagline: "Distributed API observability, OpenTelemetry trace waterfalls & instant P99 latency alerts.",
     description:
@@ -1260,6 +1267,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "looma-mail",
+    isSample: true,
     name: "Looma Mail",
     tagline: "Deliverability-first transactional emails & event-driven SaaS lifecycle sequences.",
     description:
@@ -1403,6 +1411,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "forma-forms",
+    isSample: true,
     name: "Forma Forms",
     tagline: "Editorial conditional intake forms with native Stripe checkout, e-signatures & CRM sync.",
     description:
@@ -1546,6 +1555,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "cortex-docs",
+    isSample: true,
     name: "Cortex Docs",
     tagline: "Citation-verified AI knowledge graph across Notion, Confluence, Google Drive & Slack.",
     description:
@@ -1689,6 +1699,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "relaydesk",
+    isSample: true,
     name: "RelayDesk",
     tagline: "Unified customer concierge inbox with SLA routing, live Stripe context & AI draft triage.",
     description:
@@ -1832,6 +1843,7 @@ export const DEALS: Deal[] = [
   },
   {
     slug: "keyframe-labs",
+    isSample: true,
     name: "Keyframe Labs",
     tagline: "Interactive HTML product demos & guided sales sandboxes captured straight from your browser.",
     description:
